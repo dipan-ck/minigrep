@@ -1,18 +1,32 @@
 use std::{env, process};
+use minigrep::Minigrep;
 
-use minigrep::{Config, search};
 
-fn main() {
-    let args: Vec<String> = env::args().collect();
 
-    let config = Config::build(&args).unwrap_or_else(|err| {
-        println!("Problem parsing arguments: {err}");
-        process::exit(1)
-    });
 
-    if let Err(err) = search(config)  {
-         println!("Application Error: {err}");
-         process::exit(1);
-    }
+fn main(){
+
+
+   let  args  = env::args();
+
+   let mini =   Minigrep::build(args).unwrap_or_else(|error| {
+      println!("{error}");
+      process::exit(1);
+   });
+
+
+   let result = mini.search().unwrap_or_else(|err| {
+     println!("Error while searching: {err}");
+      process::exit(1);
+   });
+
+   
+   for result in result{
+    println!("{result}");
+   }
+
+
 }
 
+// $Env:IGNORE_CASE=1; cargo run -- to poem.txt
+// Remove-Item Env:IGNORE_CASE
