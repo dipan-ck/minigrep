@@ -25,12 +25,12 @@ impl Minigrep {
         Ok(Minigrep {
             query,
             path,
-           ignore_case,
+            ignore_case,
         })
     }
 
-    fn sensitive_search(self) -> Result<Vec<String>, io::Error> {
-        let content = fs::read_to_string(self.path)?;
+    fn sensitive_search(&self) -> Result<Vec<String>, io::Error> {
+        let content = fs::read_to_string(&self.path)?;
 
         let ans = content
             .lines()
@@ -41,8 +41,8 @@ impl Minigrep {
         Ok(ans)
     }
 
-    fn insensitive_search(self) -> Result<Vec<String>, io::Error> {
-        let content = fs::read_to_string(self.path)?;
+    fn insensitive_search(&self) -> Result<Vec<String>, io::Error> {
+        let content = fs::read_to_string(&self.path)?;
         let lowercased_query = self.query.to_lowercase();
 
         let ans = content
@@ -54,7 +54,7 @@ impl Minigrep {
         Ok(ans)
     }
 
-    pub fn search(self) -> Result<Vec<String>, io::Error> {
+    pub fn search(&self) -> Result<Vec<String>, io::Error> {
         let ans;
 
         if self.ignore_case {
